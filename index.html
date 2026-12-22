@@ -1370,7 +1370,19 @@ footer .logo { font-size: 18px; }
     ];
 
     // Акции из таблицы поставщика от 22.12.2026: id товара → скидка в % или промо «1+1».
-    // Скидка применяется к текущей цене сайта; у весовых товаров (weight, кг) цена показывается за 1 кг.
+    // Базовая цена — из отмеченного столбца таблицы (C — за упаковку, E — за 1 кг для весовых).
+    // Скидка применяется к ней; у весовых товаров (weight, кг) цена показывается за 1 кг.
+    const promoBase = {
+      2:4.083333333333334, 7:1.75, 13:8.75, 20:8.083333333333332, 22:1.75, 32:15.05,
+      38:28.9, 39:19.9, 329:5.7, 330:5.7,
+      83:21.59, 81:22, 77:33.5, 76:15.7, 80:2.4, 71:2.8,
+      89:9.4, 90:8.9,
+      94:12.5, 95:5.5,
+      158:3.6, 160:5.4, 331:5.5,
+      162:4.666666666666667, 168:2.4166666666666665, 183:8.8, 202:6.666666666666667,
+      240:22.25, 242:32.5, 259:48.9, 258:40.1,
+      271:16.7, 268:19.6, 332:14.3
+    };
     const promos = {
       2:20, 7:20, 13:20, 20:20, 22:20, 32:20,
       38:22, 39:17, 329:38, 330:31,
@@ -1382,8 +1394,8 @@ footer .logo { font-size: 18px; }
       240:20, 242:20, 259:20, 258:20,
       271:16, 268:14, 332:14
     };
-    // Порядок строк в блоке «Акции» — как в таблице поставщика
-    const promoOrder = [2,7,13,20,22,32,38,39,329,330,81,76,80,71,77,83,89,90,94,95,158,160,331,162,168,183,202,240,242,259,258,271,268,332];
+    // Порядок акционных товаров в начале каталога — как в таблице поставщика
+    const promoOrder = [2,7,13,20,22,32,38,39,329,330,83,81,77,76,80,71,89,90,94,95,158,160,331,162,168,183,202,240,242,259,258,271,268,332];
 
     const round1 = n => Math.round((n + Number.EPSILON) * 10) / 10;
     const isPromo = p => promos[p.id] !== undefined;
@@ -1391,7 +1403,8 @@ footer .logo { font-size: 18px; }
     const fmtPercent = n => String(n).replace('.', ',');
     const fmtWeight = w => String(w).replace('.', ',');
     // Базовая и итоговая цена за единицу: за кг для весовых, за упаковку для остальных
-    const baseUnit = p => p.weight ? p.price / p.weight : p.price;
+    const baseUnit = p => promoBase[p.id] !== undefined ? promoBase[p.id] : (p.weight ? p.price / p.weight : p.price);
+    const basePrice = p => p.weight ? round1(baseUnit(p) * p.weight) : baseUnit(p);
     const finalUnit = p => round1(baseUnit(p) * (1 - promoPercent(p) / 100));
     // Итоговая цена позиции: для весовых — цена за кг × вес упаковки
     const finalPrice = p => p.weight ? round1(finalUnit(p) * p.weight) : finalUnit(p);
@@ -1534,7 +1547,7 @@ footer .logo { font-size: 18px; }
     function change(id, amount) { cart[id] = (cart[id] || 0) + amount; if (cart[id] <= 0) delete cart[id]; renderCart(); }
     function totalCount() { return Object.values(cart).reduce((sum, n) => sum + n, 0); }
     function totalPrice() { return products.reduce((sum, p) => sum + lineTotal(p, cart[p.id] || 0), 0); }
-    function totalOldPrice() { return products.reduce((sum, p) => sum + p.price * (cart[p.id] || 0), 0); }
+    function totalOldPrice() { return products.reduce((sum, p) => sum + basePrice(p) * (cart[p.id] || 0), 0); }
 
     function renderCart() {
       document.getElementById('cartCount').textContent = totalCount();
