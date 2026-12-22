@@ -467,6 +467,115 @@ h2 { margin: 8px 0 0; font-family: var(--font-head); font-size: clamp(24px, 2.6v
 .load-more:hover { transform: translateY(-2px); box-shadow: 0 18px 30px -16px rgba(180, 97, 31, .8); filter: brightness(1.04); }
 .load-more:active { transform: scale(.97); }
 
+/* ---------- скидки: бейджи, старые и новые цены ---------- */
+.sale-badge {
+  position: absolute;
+  top: 12px; left: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 30px;
+  background: linear-gradient(120deg, #d94a2a, #f08a3c);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  box-shadow: 0 8px 18px -10px rgba(200, 60, 25, .95);
+}
+.sale-badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #fff; opacity: .85; }
+.sale-badge.bogo { background: linear-gradient(120deg, #4c8c5c, #82b56d); box-shadow: 0 8px 18px -10px rgba(60, 120, 70, .9); }
+.product.is-sale { border-color: #f2c9ad; }
+.product.is-sale:hover { border-color: #eab185; }
+.price-box { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.price-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 7px; }
+.price-old { color: var(--muted); font-size: 12px; font-weight: 600; text-decoration: line-through; text-decoration-color: #d27452; text-decoration-thickness: 1.5px; white-space: nowrap; }
+.price-old small, .price-sale small { font-family: var(--font); font-size: 10.5px; font-weight: 700; color: var(--muted); letter-spacing: 0; }
+.price-sale { color: #c8431f; }
+.price-note { color: var(--muted); font-size: 10.5px; font-weight: 600; line-height: 1.3; }
+
+/* ---------- блок «Акции и скидки» ---------- */
+.promo-wrap { max-width: 1200px; margin: 52px auto 0; padding: 0 24px; }
+.promo-section {
+  position: relative;
+  overflow: hidden;
+  padding: 30px 30px 24px;
+  border-radius: 32px;
+  background: linear-gradient(135deg, #fff4e4 0%, #ffe7cc 55%, #ffe0be 100%);
+  border: 1px solid #f6d7b4;
+  box-shadow: var(--shadow-md);
+}
+.promo-section::before {
+  content: '🐾';
+  position: absolute;
+  right: 26px; top: 14px;
+  font-size: 92px;
+  line-height: 1;
+  opacity: .09;
+  transform: rotate(18deg);
+  pointer-events: none;
+}
+.promo-head { position: relative; display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; margin-bottom: 18px; }
+.promo-head h2 { margin: 6px 0 6px; }
+.promo-sub { margin: 0; max-width: 580px; color: var(--ink-soft); font-size: 13.5px; }
+.promo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 30px;
+  background: #fff;
+  border: 1px solid #f3d4b2;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+}
+.promo-chip b { color: #c8431f; font-family: var(--font-head); font-size: 14px; }
+.promo-table { position: relative; width: 100%; border-collapse: separate; border-spacing: 0 8px; }
+.promo-table thead th { padding: 0 14px 2px; text-align: left; color: var(--muted); font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.promo-table th:nth-child(2) { width: 118px; }
+.promo-table th:nth-child(3) { width: 120px; }
+.promo-table th:nth-child(4) { width: 156px; }
+.promo-table th:nth-child(5) { width: 122px; }
+.promo-table tbody td {
+  padding: 11px 14px;
+  vertical-align: middle;
+  background: #fffdf9;
+  border-top: 1px solid #f2ddc6;
+  border-bottom: 1px solid #f2ddc6;
+  transition: background .25s, border-color .25s;
+}
+.promo-table tbody td:first-child { border-left: 1px solid #f2ddc6; border-radius: 16px 0 0 16px; }
+.promo-table tbody td:last-child { border-right: 1px solid #f2ddc6; border-radius: 0 16px 16px 0; }
+.promo-table tbody tr:hover td { background: #fff; border-color: #edcba9; }
+.deal-product { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.deal-thumb { flex: none; width: 48px; height: 48px; padding: 5px; object-fit: contain; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
+.deal-name { font-size: 13px; font-weight: 700; line-height: 1.35; }
+.deal-meta { margin-top: 2px; color: var(--muted); font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.deal-badge { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.deal-badge b {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 30px;
+  background: linear-gradient(120deg, #d94a2a, #f08a3c);
+  color: #fff;
+  font-family: var(--font-head);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.deal-badge.bogo b { background: linear-gradient(120deg, #4c8c5c, #82b56d); }
+.deal-badge span { color: var(--muted); font-size: 10px; font-weight: 700; }
+.deal-old { color: var(--muted); font-size: 12.5px; font-weight: 600; text-decoration: line-through; text-decoration-color: #d27452; text-decoration-thickness: 1.5px; white-space: nowrap; }
+.deal-new b { font-family: var(--font-head); font-size: 14px; font-weight: 700; color: #c8431f; white-space: nowrap; }
+.deal-new small { display: block; margin-top: 2px; color: var(--muted); font-size: 10.5px; font-weight: 600; }
+.deal-old small, .deal-new small { font-size: 10.5px; font-weight: 700; }
+.deal-action { text-align: right; white-space: nowrap; }
+.deal-action .add-cart { padding: 9px 14px; font-size: 12px; }
+
 /* ---------- преимущества ---------- */
 .benefits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 64px; }
 .benefit {
@@ -695,6 +804,9 @@ footer .logo { font-size: 18px; }
 .ship-progress.done .ship-bar i { background: linear-gradient(90deg, var(--green), #9ec996); }
 .shipping-note { margin-top: 8px; color: var(--muted); font-size: 12px; }
 .subtotal { display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 17px; margin-bottom: 14px; }
+.cart-save { display: flex; justify-content: space-between; gap: 10px; margin: -6px 0 12px; color: #3f7a4f; font-size: 12.5px; font-weight: 800; }
+.cart-deal { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 20px; background: #e8f2e6; color: #3f7a4f; font-size: 10px; font-weight: 800; letter-spacing: .04em; white-space: nowrap; }
+.cart-old { margin-left: 6px; text-decoration: line-through; opacity: .75; }
 .checkout { width: 100%; }
 .cart-contact { margin-top: 14px; text-align: center; font-size: 12.5px; color: var(--muted); }
 .cart-contact a { display: inline-block; margin-top: 3px; color: var(--ink); font-weight: 800; font-size: 15px; text-decoration: none; letter-spacing: .01em; transition: color .25s; }
@@ -839,6 +951,25 @@ footer .logo { font-size: 18px; }
   .hero-art { margin-top: 4px; }
   .hero-dog { height: 260px; border-width: 5px; border-radius: 22px; object-position: center 30%; }
 
+  .promo-wrap { margin-top: 32px; padding: 0 16px; }
+  .promo-section { padding: 20px 16px 16px; border-radius: 24px; }
+  .promo-section::before { font-size: 62px; right: 8px; top: 6px; }
+  .promo-head { align-items: flex-start; }
+  .promo-table, .promo-table tbody, .promo-table tr, .promo-table td { display: block; }
+  .promo-table thead { display: none; }
+  .promo-table { border-spacing: 0; }
+  .promo-table tbody { display: grid; gap: 10px; }
+  .promo-table tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; padding: 13px 14px; background: #fffdf9; border: 1px solid #f2ddc6; border-radius: 18px; }
+  .promo-table tbody td, .promo-table tbody td:first-child, .promo-table tbody td:last-child { padding: 0; background: transparent; border: 0; border-radius: 0; }
+  .promo-table tbody tr:hover td { background: transparent; }
+  .promo-table td.deal-product { grid-column: 1 / -1; }
+  .promo-table td.deal-discount { grid-column: 1; }
+  .promo-table td.deal-old { grid-column: 2; align-self: center; text-align: right; }
+  .promo-table td.deal-new { grid-column: 1; }
+  .promo-table td.deal-action { grid-column: 2; align-self: end; }
+  .deal-thumb { width: 42px; height: 42px; }
+  .deal-action .add-cart { width: auto; padding: 9px 16px; }
+
   .grid { grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 14px; }
   .product-visual { padding: 12px; }
   .product-info { padding: 13px 13px 15px; }
@@ -895,14 +1026,14 @@ footer .logo { font-size: 18px; }
 
   <div class="topline">
     <div class="marquee">
-      <span>ВСЁ ДЛЯ ЛАПОК И ХВОСТИКОВ</span><span>·</span><span>КОРМ</span><span>·</span><span>НАПОЛНИТЕЛЬ</span><span>·</span><span>АКСЕССУАРЫ</span><span>·</span><span>БЕСПЛАТНАЯ ДОСТАВКА ОТ 50 Br</span><span>·</span><span>ЗАКАЗ ПО ТЕЛЕФОНУ +375 (29) 325-62-48</span><span>·</span>
-      <span>ВСЁ ДЛЯ ЛАПОК И ХВОСТИКОВ</span><span>·</span><span>КОРМ</span><span>·</span><span>НАПОЛНИТЕЛЬ</span><span>·</span><span>АКСЕССУАРЫ</span><span>·</span><span>БЕСПЛАТНАЯ ДОСТАВКА ОТ 50 Br</span><span>·</span><span>ЗАКАЗ ПО ТЕЛЕФОНУ +375 (29) 325-62-48</span><span>·</span>
+      <span>ВСЁ ДЛЯ ЛАПОК И ХВОСТИКОВ</span><span>·</span><span>КОРМ</span><span>·</span><span>НАПОЛНИТЕЛЬ</span><span>·</span><span>АКСЕССУАРЫ</span><span>·</span><span>СКИДКИ ДО 38%</span><span>·</span><span>БЕСПЛАТНАЯ ДОСТАВКА ОТ 50 Br</span><span>·</span><span>ЗАКАЗ ПО ТЕЛЕФОНУ +375 (29) 325-62-48</span><span>·</span>
+      <span>ВСЁ ДЛЯ ЛАПОК И ХВОСТИКОВ</span><span>·</span><span>КОРМ</span><span>·</span><span>НАПОЛНИТЕЛЬ</span><span>·</span><span>АКСЕССУАРЫ</span><span>·</span><span>СКИДКИ ДО 38%</span><span>·</span><span>БЕСПЛАТНАЯ ДОСТАВКА ОТ 50 Br</span><span>·</span><span>ЗАКАЗ ПО ТЕЛЕФОНУ +375 (29) 325-62-48</span><span>·</span>
     </div>
   </div>
 
   <header class="nav" id="nav">
     <a class="logo" href="#top"><img src="c2376b05-4fee-44d5-bf91-9f467e0d92c6.png" alt="Лапки и Хвосты"><span class="logo-address">📍 г. Барановичи, ул. Тельмана 104А</span></a>
-    <nav class="navlinks"><a href="#catalog">Каталог</a><a href="#benefits">О нас</a><a href="#footer">Контакты</a></nav>
+    <nav class="navlinks"><a href="#catalog">Каталог</a><a href="#promo">Акции</a><a href="#benefits">О нас</a><a href="#footer">Контакты</a></nav>
     <div class="nav-actions">
       <a class="ig-link" href="https://www.instagram.com/lapki_i_xvostiki/" target="_blank" rel="noopener" aria-label="Мы в Instagram" title="Мы в Instagram">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
@@ -931,6 +1062,25 @@ footer .logo { font-size: 18px; }
     </div>
   </section>
 
+  <section class="promo-wrap" id="promo" aria-labelledby="promoTitle">
+    <div class="promo-section">
+      <div class="promo-head">
+        <div>
+          <div class="eyebrow">Выгодные предложения</div>
+          <h2 id="promoTitle">Акции и скидки</h2>
+          <p class="promo-sub">Скидки до 38% и предложения «1+1» на корма, наполнители и лакомства. Цены действуют, пока товар есть в наличии.</p>
+        </div>
+        <div class="promo-chip"><b id="promoCount">0</b> акционных товаров</div>
+      </div>
+      <table class="promo-table">
+        <thead>
+          <tr><th>Товар</th><th>Скидка</th><th>Старая цена</th><th>Цена по акции</th><th></th></tr>
+        </thead>
+        <tbody id="promoBody"></tbody>
+      </table>
+    </div>
+  </section>
+
   <main class="main" id="catalog">
     <div class="section-head">
       <div><div class="eyebrow">Выбрано с заботой</div><h2>Наш каталог</h2></div>
@@ -952,6 +1102,7 @@ footer .logo { font-size: 18px; }
 
     <div class="filters" id="filters">
       <button class="filter active" data-cat="Все">Все товары</button>
+      <button class="filter" data-cat="Акции">🔥 Акции</button>
       <button class="filter" data-cat="Кошки">Для кошек</button>
       <button class="filter" data-cat="Собаки">Для собак</button>
       <button class="filter" data-cat="Грызуны и птицы">Грызуны и птицы</button>
@@ -1076,7 +1227,7 @@ footer .logo { font-size: 18px; }
       {id:27, name:"Molina Лакомство для собак в ассортименте 50 г", brand:"Molina", kind:"Лакомство", category:"Собаки", price:4.9, tag:"", image:"images/n027.jpg"},
       {id:30, name:"Triol Колбаски аппетитные для собак, 40 г", brand:"Triol", kind:"Лакомство", category:"Собаки", price:3.9, tag:"", image:"images/n030.jpg"},
       {id:31, name:"Triol Лакомство для собак «Хрустящие шарики» в ассортименте, 70 г", brand:"Triol", kind:"Влажный корм", category:"Собаки", price:7.6, tag:"", image:"images/n031.jpg"},
-      {id:32, name:"Брит Премиум Сухой корм для собак в ассортименте, 15 кг", brand:"Brit Premium", kind:"Сухой корм", category:"Собаки", price:253.5, tag:"", image:"images/n032.jpg"},
+      {id:32, name:"Брит Премиум Сухой корм для собак в ассортименте, 15 кг", brand:"Brit Premium", kind:"Сухой корм", category:"Собаки", price:253.5, weight:15, tag:"", image:"images/n032.jpg"},
       {id:33, name:"Triol Мини-косточки для собак в ассортименте, 50 г", brand:"Triol", kind:"Лакомство", category:"Собаки", price:6.3, tag:"", image:"images/n033.jpg"},
       {id:34, name:"Брит Премиум Лакомство для собак и щенков в ассортименте, 36 г", brand:"Brit Premium", kind:"Лакомство", category:"Собаки", price:3.2, tag:"", image:"images/w_bc7cc662154e25ce.jpg"},
       {id:36, name:"Triol Колбаски аппетитные для собак в ассорт., 40 г", brand:"Triol", kind:"Лакомство", category:"Собаки", price:3.9, tag:"", image:"images/n036.jpg"},
@@ -1110,18 +1261,18 @@ footer .logo { font-size: 18px; }
       {id:71, name:"Pro Plan®. Корм консервированный полнорационный для кошек, в ассорт., 85гр.", brand:"Pro Plan", kind:"Влажный корм", category:"Кошки", price:2.8, tag:"", image:"images/w_4bc6a75f4a1cd862.jpg"},
       {id:75, name:"PRO PLAN VETERINARY DIETS EN St/Ox. Корм сухой полнорац. диетич. д/взр-х кошек и котят при расстр.пищеварения, 400 гр.", brand:"Pro Plan", kind:"Диетический корм", category:"Кошки", price:17.5, tag:"", image:"images/n075.jpg"},
       {id:76, name:"Pro Plan Корм сух. полнорац. для кошек в ассорт.,400гр", brand:"Pro Plan", kind:"Сухой корм", category:"Кошки", price:15.7, tag:"", image:"images/w_ca222ef9f9b4134d.jpg"},
-      {id:77, name:"Pro Plan . Корм сух. полнорац. для кошек в ассорт.,10кг", brand:"Pro Plan", kind:"Сухой корм", category:"Кошки", price:335, tag:"", image:"images/n077.jpg"},
+      {id:77, name:"Pro Plan . Корм сух. полнорац. для кошек в ассорт.,10кг", brand:"Pro Plan", kind:"Сухой корм", category:"Кошки", price:335, weight:10, tag:"", image:"images/n077.jpg"},
       {id:78, name:"PRO PLAN VETERINARY DIETS NF. Корм конс. полнорац. Диетический для собак, в ассорт., 400гр.", brand:"Pro Plan", kind:"Диетический корм", category:"Собаки", price:12.5, tag:"", image:"images/n078.jpg"},
       {id:80, name:"Pro Plan. Корм конс. полнорац. для собак в ассорт., 85гр", brand:"Pro Plan", kind:"Влажный корм", category:"Собаки", price:2.4, tag:"", image:"images/w_8540cf76df7db7bb.jpg"},
       {id:81, name:"Pro Plan Корм сухой полнорац. для взр. собак и щенков мелких и карлик. пород, 700гр.", brand:"Pro Plan", kind:"Сухой корм", category:"Собаки", price:22, tag:"", image:"images/n081.jpg"},
-      {id:83, name:"Pro Plan Корм сухой полнорац. для взр. собак средних пород, 14 кг.", brand:"Pro Plan", kind:"Сухой корм", category:"Собаки", price:302.4, tag:"", image:"images/n083.jpg"},
+      {id:83, name:"Pro Plan Корм сухой полнорац. для взр. собак средних пород, 14 кг.", brand:"Pro Plan", kind:"Сухой корм", category:"Собаки", price:302.4, weight:14, tag:"", image:"images/n083.jpg"},
       {id:84, name:"SIRIUS Сухой корм для взр.котов и котят, 400гр. в ассорт.", brand:"Sirius", kind:"Сухой корм", category:"Кошки", price:10.4, tag:"", image:"images/n084.jpg"},
       {id:85, name:"SIRIUS Сухой корм для кошек в ассорт., 10кг.", brand:"Sirius", kind:"Сухой корм", category:"Кошки", price:169, tag:"", image:"images/n085.jpg"},
       {id:86, name:"SIRIUS Сухой корм для собак, 15 кг.", brand:"Sirius", kind:"Сухой корм", category:"Собаки", price:181.5, tag:"", image:"images/n086.jpg"},
       {id:87, name:"SIRIUS Влажный корм для котят и кошек в ассорт., 85 гр.", brand:"Sirius", kind:"Влажный корм", category:"Кошки", price:2.6, tag:"", image:"images/w_5fd0090b0d72b65e.jpg"},
       {id:88, name:"SIRIUS Конс для щенков и мал/сред пород собак, 100 гр.", brand:"Sirius", kind:"Влажный корм", category:"Собаки", price:2.8, tag:"", image:"images/n088.jpg"},
-      {id:89, name:"НАШ РАЦИОН Сухой корм для кошек, 10кг", brand:"Наш рацион", kind:"Сухой корм", category:"Кошки", price:107.7, tag:"", image:"images/n089.jpg"},
-      {id:90, name:"НАШ РАЦИОН Сухой корм для собак и щенков, 15кг", brand:"Наш рацион", kind:"Сухой корм", category:"Собаки", price:159.6, tag:"", image:"images/n090.jpg"},
+      {id:89, name:"НАШ РАЦИОН Сухой корм для кошек, 10кг", brand:"Наш рацион", kind:"Сухой корм", category:"Кошки", price:107.7, weight:10, tag:"", image:"images/n089.jpg"},
+      {id:90, name:"НАШ РАЦИОН Сухой корм для собак и щенков, 15кг", brand:"Наш рацион", kind:"Сухой корм", category:"Собаки", price:159.6, weight:15, tag:"", image:"images/n090.jpg"},
       {id:93, name:"Наполнитель О!Отлично-котологично растительный, в ассорт. 5л.", brand:"О!Отлично", kind:"Наполнитель", category:"Наполнители и туалеты", price:19, tag:"", image:"images/n093.jpg"},
       {id:94, name:"Наполнитель CATPIX растительный в ассорт., 5л", brand:"CATPIX", kind:"Наполнитель", category:"Наполнители и туалеты", price:12.5, tag:"", image:"images/n094.jpg"},
       {id:95, name:"Наполнитель ТМ Питомец древесный элитный, 3л", brand:"Питомец", kind:"Наполнитель", category:"Наполнители и туалеты", price:5.2, tag:"", image:"images/n095.jpg"},
@@ -1243,9 +1394,9 @@ footer .logo { font-size: 18px; }
       {id:237, name:"Сухой корм для кошек CAT SENSITIVE INDOOR NG 600гр, шт/к 8425402400067 /Испания", brand:"NG", kind:"Сухой корм", category:"Кошки", price:31.2, tag:"", image:"images/w_6494b4523f89acff.jpg"},
       {id:238, name:"Сухой корм для кошек RECETA CAT TOP MOUNTAIN NG 600гр, Испания", brand:"NG", kind:"Сухой корм", category:"Кошки", price:38.6, tag:"", image:"images/w_d9527202a9ba191c.jpg"},
       {id:239, name:"Сухой корм для котят CAT WILD INSTINCT BABY&KITTEN NG 600гр, Испания", brand:"NG", kind:"Сухой корм", category:"Кошки", price:33.7, tag:"", image:"images/w_146c0fdbd41ec33f.jpg"},
-      {id:240, name:"Сухой корм для собак NATURAL WOODLAND COUNTRY DIET 2кг, Испания", brand:"Natural Woodland", kind:"Сухой корм", category:"Собаки", price:53.4, tag:"", image:"images/w_46873ba53382905d.jpg"},
+      {id:240, name:"Сухой корм для собак NATURAL WOODLAND COUNTRY DIET 2кг, Испания", brand:"Natural Woodland", kind:"Сухой корм", category:"Собаки", price:53.4, weight:2, tag:"", image:"images/w_46873ba53382905d.jpg"},
       {id:241, name:"Сухой корм для собак NATURAL WOODLAND OCEAN DIET 2кг, Испания", brand:"Natural Woodland", kind:"Сухой корм", category:"Собаки", price:59.2, tag:"", image:"images/w_fda481141c938093.jpg"},
-      {id:242, name:"Сухой корм для кошек и котят NATURAL WOODLAND BACKWOODS DIET FOR CAT &KITTEN 1.5 кг, Испания", brand:"Natural Woodland", kind:"Сухой корм", category:"Кошки", price:58.4, tag:"", image:"images/w_7573129504f4a955.jpg"},
+      {id:242, name:"Сухой корм для кошек и котят NATURAL WOODLAND BACKWOODS DIET FOR CAT &KITTEN 1.5 кг, Испания", brand:"Natural Woodland", kind:"Сухой корм", category:"Кошки", price:58.4, weight:1.5, tag:"", image:"images/w_7573129504f4a955.jpg"},
       {id:243, name:"Сухой корм для кошек NATURAL WOODLAND REALM DIET 1.5 кг, Испания", brand:"Natural Woodland", kind:"Сухой корм", category:"Кошки", price:55.1, tag:"", image:"images/w_3ae364c79aa41e16.jpg"},
       {id:244, name:"Сухой корм для собак Vet Diet Urinary Struvite NG Dog 2 кг, Испания", brand:"NG", kind:"Диетический корм", category:"Собаки", price:81.4, tag:"", image:"images/w_6e2707453b4fbf9c.jpg"},
       {id:245, name:"Сухой корм для собакVet Diet Renal-Oxalate NG Dog 2 кг, Испания", brand:"NG", kind:"Диетический корм", category:"Собаки", price:81.4, tag:"", image:"images/w_1e4bea3044be0030.jpg"},
@@ -1261,8 +1412,8 @@ footer .logo { font-size: 18px; }
       {id:255, name:"Влажный корм для кошек NGC Urinary Diet 200 гр,Испания", brand:"NG", kind:"Влажный корм", category:"Кошки", price:12.3, tag:"", image:"images/w_479978da750d3b37.jpg"},
       {id:256, name:"Сухой корм для собак DIBAQ SENSE GRAIN FREE DOG SALMON 2KG, Испания", brand:"Dibaq", kind:"Сухой корм", category:"Собаки", price:88, tag:"", image:"images/w_d88680e9fc130102.jpg"},
       {id:257, name:"Сухой корм для собак DIBAQ SENSE GRAIN FREE DOG RABBIT 2KG,Испания", brand:"Dibaq", kind:"Сухой корм", category:"Собаки", price:105.2, tag:"", image:"images/w_1424e64b737b16c7.jpg"},
-      {id:258, name:"Сухой корм для собак DIBAQ SENSE GRAIN FREE DOG WILD BOAR DEER 2KG, Испания", brand:"Dibaq", kind:"Сухой корм", category:"Собаки", price:96.2, tag:"", image:"images/w_9933abd984a92c5e.jpg"},
-      {id:259, name:"Сухой корм для кошек DIBAQ SENSE GRAIN FREE CAT STERILIZED, 1,5KG Испания", brand:"Dibaq", kind:"Сухой корм", category:"Кошки", price:88, tag:"", image:"images/w_181e3174d3bbac68.jpg"},
+      {id:258, name:"Сухой корм для собак DIBAQ SENSE GRAIN FREE DOG WILD BOAR DEER 2KG, Испания", brand:"Dibaq", kind:"Сухой корм", category:"Собаки", price:96.2, weight:2, tag:"", image:"images/w_9933abd984a92c5e.jpg"},
+      {id:259, name:"Сухой корм для кошек DIBAQ SENSE GRAIN FREE CAT STERILIZED, 1,5KG Испания", brand:"Dibaq", kind:"Сухой корм", category:"Кошки", price:88, weight:1.5, tag:"", image:"images/w_181e3174d3bbac68.jpg"},
       {id:260, name:"Сухой корм для кошек DIBAQ SENSE GRAIN FREE CAT HAIRBALL 1,5KG /Испания", brand:"Dibaq", kind:"Сухой корм", category:"Кошки", price:88, tag:"", image:"images/w_638f6e3250fe4fff.jpg"},
       {id:261, name:"Сухой корм для кошек DIBAQ SENSE GRAIN FREE CAT DELICIOUS 1,5KG Испания", brand:"Dibaq", kind:"Сухой корм", category:"Кошки", price:88, tag:"", image:"images/w_34d70a3ce3240e8a.jpg"},
       {id:262, name:"Сухой корм для кошек DIBAQ SENSE GRAIN FREE CAT URINARY 1,5KG Испания", brand:"Dibaq", kind:"Сухой корм", category:"Кошки", price:88, tag:"", image:"images/w_9fcb32f981bc4667.jpg"},
@@ -1271,10 +1422,10 @@ footer .logo { font-size: 18px; }
       {id:265, name:"МайБести Киттен (0,4 кг) Корм для котят", brand:"МайБести", kind:"Сухой корм", category:"Кошки", price:11.5, tag:"", image:"images/products/265.jpg"},
       {id:266, name:"МайБести Сенситив Утка с Ягненком (0,4 кг) Корм для кошек", brand:"МайБести", kind:"Сухой корм", category:"Кошки", price:12, tag:"", image:"images/products/266.jpg"},
       {id:267, name:"МайБести Стерилизованный (8 кг) Корм для кошек", brand:"МайБести", kind:"Сухой корм", category:"Кошки", price:159.1, tag:"", image:"images/products/267.jpg"},
-      {id:268, name:"МайБести Эдалт Кэт (8 кг) Корм для кошек", brand:"МайБести", kind:"Сухой корм", category:"Кошки", price:159.1, tag:"", image:"images/products/268.jpg"},
+      {id:268, name:"МайБести Эдалт Кэт (8 кг) Корм для кошек", brand:"МайБести", kind:"Сухой корм", category:"Кошки", price:159.1, weight:8, tag:"", image:"images/products/268.jpg"},
       {id:269, name:"МайБести Макси Эдалт Ягненок с Рисом (0,8 кг) Корм для собак", brand:"МайБести", kind:"Сухой корм", category:"Собаки", price:15.1, tag:"", image:"images/products/269.jpg"},
       {id:270, name:"МайБести Юниор Ягненок (0,8 кг) Корм для собак", brand:"МайБести", kind:"Сухой корм", category:"Собаки", price:17.4, tag:"", image:"images/products/270.jpg"},
-      {id:271, name:"МайБести Мини Эдалт Ягненок (10 кг) Корм для собак", brand:"МайБести", kind:"Сухой корм", category:"Собаки", price:167, tag:"", image:"images/products/271.jpg"},
+      {id:271, name:"МайБести Мини Эдалт Ягненок (10 кг) Корм для собак", brand:"МайБести", kind:"Сухой корм", category:"Собаки", price:167, weight:10, tag:"", image:"images/products/271.jpg"},
       {id:272, name:"МайБести Эдалт Утка (10 кг) Корм для собак", brand:"МайБести", kind:"Сухой корм", category:"Собаки", price:167, tag:"", image:"images/products/272.jpg"},
       {id:273, name:"МайБести Крем-Лакомство в Стиках Тунец и Креветки  (5 х15 г) стики для кошек", brand:"МайБести", kind:"Лакомство", category:"Кошки", price:5.4, tag:"", image:"images/products/273.jpg"},
       {id:274, name:"МайБести Крем-Лакомство в Стиках Утка и Индейка  (5 х15 г) стики для кошек", brand:"МайБести", kind:"Лакомство", category:"Кошки", price:5.4, tag:"", image:"images/products/274.jpg"},
@@ -1332,7 +1483,42 @@ footer .logo { font-size: 18px; }
       {id:326, name:"Крем-лакомство д/кошек AlphaPet Superpremium с курицей и клюквой 48г", brand:"AlphaPet", kind:"Лакомство", category:"Кошки", price:7.1, tag:"", image:"images/products/326.jpg"},
       {id:327, name:"Крем-лакомство д/кошек AlphaPet Superpremium с тунцом,льнян.семеня 48г", brand:"AlphaPet", kind:"Лакомство", category:"Кошки", price:7.1, tag:"", image:"images/products/327.jpg"},
       {id:328, name:"Крем-лакомство д/кошек AlphaPet Superpremium с ягненком и облепих. 48г", brand:"AlphaPet", kind:"Лакомство", category:"Кошки", price:7.1, tag:"", image:"images/products/328.jpg"},
+      {id:329, name:"Наполнитель для туалета BioClean Комкующийся (5л/3кг)", brand:"BioClean", kind:"Наполнитель", category:"Наполнители и туалеты", price:5.7, tag:"", image:"images/no-photo.jpg"},
+      {id:330, name:"Древесный наполнитель Bioclean 10 л, РБ", brand:"Bioclean", kind:"Наполнитель", category:"Наполнители и туалеты", price:5.7, tag:"", image:"images/no-photo.jpg"},
+      {id:331, name:"Влажный корм для кошек Мнямс Деликатес Фондан из мяса курицы с клюквой, 80 г", brand:"Мнямс", kind:"Влажный корм", category:"Кошки", price:5.5, tag:"", image:"images/no-photo.jpg"},
+      {id:332, name:"SIRIUS Сухой корм для собак, три мяса с овощами, 10 кг", brand:"Sirius", kind:"Сухой корм", category:"Собаки", price:143, weight:10, tag:"", image:"images/no-photo.jpg"},
     ];
+
+    // Акции из таблицы поставщика от 22.12.2026: id товара → скидка в % или промо «1+1».
+    // Скидка применяется к текущей цене сайта; у весовых товаров (weight, кг) цена показывается за 1 кг.
+    const promos = {
+      2:20, 7:20, 13:20, 20:20, 22:20, 32:20,
+      38:22, 39:17, 329:38, 330:31,
+      81:20, 76:20, 80:20, 71:20, 77:13, 83:15,
+      89:9, 90:11,
+      94:33.5, 95:33,
+      158:'1+1', 160:'1+1', 331:'1+1',
+      162:20, 168:20, 183:38, 202:20,
+      240:20, 242:20, 259:20, 258:20,
+      271:16, 268:14, 332:14
+    };
+    // Порядок строк в блоке «Акции» — как в таблице поставщика
+    const promoOrder = [2,7,13,20,22,32,38,39,329,330,81,76,80,71,77,83,89,90,94,95,158,160,331,162,168,183,202,240,242,259,258,271,268,332];
+
+    const round1 = n => Math.round((n + Number.EPSILON) * 10) / 10;
+    const isPromo = p => promos[p.id] !== undefined;
+    const promoPercent = p => typeof promos[p.id] === 'number' ? promos[p.id] : 0;
+    const fmtPercent = n => String(n).replace('.', ',');
+    const fmtWeight = w => String(w).replace('.', ',');
+    // Базовая и итоговая цена за единицу: за кг для весовых, за упаковку для остальных
+    const baseUnit = p => p.weight ? p.price / p.weight : p.price;
+    const finalUnit = p => round1(baseUnit(p) * (1 - promoPercent(p) / 100));
+    // Итоговая цена позиции: для весовых — цена за кг × вес упаковки
+    const finalPrice = p => p.weight ? round1(finalUnit(p) * p.weight) : finalUnit(p);
+    function lineTotal(p, qty) {
+      const unit = finalPrice(p);
+      return promos[p.id] === '1+1' ? unit * Math.ceil(qty / 2) : unit * qty;
+    }
 
     const FREE_FROM = 50; // бесплатная доставка от этой суммы, Br
     const PHONE_HREF = 'tel:+375293256248';       // номер для заказа
@@ -1363,10 +1549,36 @@ footer .logo { font-size: 18px; }
     let visibleProducts = [];
     let visibleCount = 0;
 
+    function promoBadge(p) {
+      const promo = promos[p.id];
+      if (promo === undefined) return '';
+      if (promo === '1+1') return '<span class="sale-badge bogo">1+1</span>';
+      return `<span class="sale-badge">−${fmtPercent(promo)}%</span>`;
+    }
+
+    function priceHtml(p) {
+      const promo = promos[p.id];
+      const unit = finalUnit(p);
+      const unitHtml = p.weight ? ' <small>/кг</small>' : '';
+      if (promo === undefined) return `<span class="price">${money(p.weight ? finalPrice(p) : p.price)}</span>`;
+      if (promo === '1+1') {
+        return `<div class="price-box">
+            <div class="price-row"><span class="price">${money(unit)}${unitHtml}</span></div>
+            <span class="price-note">1+1 — второй в подарок</span>
+          </div>`;
+      }
+      const note = p.weight ? `<span class="price-note">${money(finalPrice(p))} за упаковку ${fmtWeight(p.weight)} кг</span>` : '';
+      return `<div class="price-box">
+          <div class="price-row"><span class="price-old">${money(baseUnit(p))}${unitHtml}</span><span class="price price-sale">${money(unit)}${unitHtml}</span></div>
+          ${note}
+        </div>`;
+    }
+
     function productCard(p, i) {
       return `
-        <article class="product reveal" style="--d:${Math.min(i, 11) * 0.035}s">
+        <article class="product reveal${isPromo(p) ? ' is-sale' : ''}" style="--d:${Math.min(i, 11) * 0.035}s">
           <div class="product-visual">
+            ${promoBadge(p)}
             ${p.tag ? `<span class="tag">${p.tag}</span>` : ''}
             <img class="product-photo" src="${p.image}" alt="${p.name}" loading="lazy" decoding="async"
                  onload="this.classList.add('loaded')"
@@ -1377,12 +1589,46 @@ footer .logo { font-size: 18px; }
             <div class="product-category">${p.brand ? p.brand + ' · ' : ''}${p.kind || p.category}</div>
             <h3 class="product-title">${p.name}</h3>
             <div class="product-bottom">
-              <span class="price">${money(p.price)}</span>
+              ${priceHtml(p)}
               <button class="add-cart" data-add="${p.id}" aria-label="Добавить ${p.name} в корзину">В корзину</button>
             </div>
           </div>
         </article>`;
     }
+
+    /* блок «Акции и скидки» — таблица из прайса */
+    const promoBody = document.getElementById('promoBody');
+    function dealRow(p) {
+      const promo = promos[p.id];
+      const isBogo = promo === '1+1';
+      const unit = p.weight ? ' <small>/кг</small>' : '';
+      const note = p.weight ? `<small>${money(finalPrice(p))} за упаковку ${fmtWeight(p.weight)} кг</small>` : '';
+      const badge = isBogo
+        ? '<span class="deal-badge bogo"><b>1+1</b><span>второй в подарок</span></span>'
+        : `<span class="deal-badge"><b>−${fmtPercent(promo)}%</b><span>выгода ${money(round1((baseUnit(p) - finalUnit(p)) * (p.weight || 1)))}</span></span>`;
+      return `<tr>
+        <td class="deal-product">
+          <img class="deal-thumb" src="${p.image}" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/no-photo.jpg'">
+          <div><div class="deal-name">${p.name}</div><div class="deal-meta">${p.brand ? p.brand + ' · ' : ''}${p.kind || p.category}</div></div>
+        </td>
+        <td class="deal-discount">${badge}</td>
+        <td class="deal-old">${money(baseUnit(p))}${unit}</td>
+        <td class="deal-new"><b>${money(finalUnit(p))}${unit}</b>${note}</td>
+        <td class="deal-action"><button class="add-cart" data-add="${p.id}" aria-label="Добавить ${p.name} в корзину">В корзину</button></td>
+      </tr>`;
+    }
+    function renderPromos() {
+      if (!promoBody) return;
+      const byId = new Map(products.map(p => [p.id, p]));
+      const list = promoOrder.map(id => byId.get(id)).filter(Boolean);
+      promoBody.innerHTML = list.map(dealRow).join('');
+      const countEl = document.getElementById('promoCount');
+      if (countEl) countEl.textContent = list.length;
+    }
+    if (promoBody) promoBody.addEventListener('click', e => {
+      const btn = e.target.closest('[data-add]');
+      if (btn) add(Number(btn.dataset.add));
+    });
 
     function updateLoadMore() {
       const wrap = document.getElementById('loadMoreWrap');
@@ -1406,11 +1652,11 @@ footer .logo { font-size: 18px; }
 
     function renderProducts(reset = true) {
       visibleProducts = products.filter(p =>
-        (category === 'Все' || p.category === category) &&
+        (category === 'Все' || (category === 'Акции' ? isPromo(p) : p.category === category)) &&
         (p.name + ' ' + p.category + ' ' + p.kind + ' ' + p.brand).toLowerCase().includes(query.toLowerCase())
       );
-      if (sort === 'low') visibleProducts.sort((a,b) => a.price - b.price);
-      if (sort === 'high') visibleProducts.sort((a,b) => b.price - a.price);
+      if (sort === 'low') visibleProducts.sort((a,b) => finalPrice(a) - finalPrice(b));
+      if (sort === 'high') visibleProducts.sort((a,b) => finalPrice(b) - finalPrice(a));
       if (sort === 'name') visibleProducts.sort((a,b) => a.name.localeCompare(b.name, 'ru'));
       document.getElementById('resultCount').textContent =
         visibleProducts.length + ' ' + plural(visibleProducts.length, 'товар', 'товара', 'товаров');
@@ -1435,7 +1681,8 @@ footer .logo { font-size: 18px; }
     }
     function change(id, amount) { cart[id] = (cart[id] || 0) + amount; if (cart[id] <= 0) delete cart[id]; renderCart(); }
     function totalCount() { return Object.values(cart).reduce((sum, n) => sum + n, 0); }
-    function totalPrice() { return products.reduce((sum, p) => sum + p.price * (cart[p.id] || 0), 0); }
+    function totalPrice() { return products.reduce((sum, p) => sum + lineTotal(p, cart[p.id] || 0), 0); }
+    function totalOldPrice() { return products.reduce((sum, p) => sum + p.price * (cart[p.id] || 0), 0); }
 
     function renderCart() {
       document.getElementById('cartCount').textContent = totalCount();
@@ -1448,13 +1695,28 @@ footer .logo { font-size: 18px; }
         return;
       }
       const sum = totalPrice();
+      const saved = round1(totalOldPrice() - sum);
       const left = Math.max(0, FREE_FROM - sum);
       const progress = Math.min(100, Math.round(sum / FREE_FROM * 100));
-      items.innerHTML = entries.map(p => `
-        <div class="cart-row"><img src="${p.image}" alt="" onerror="this.onerror=null;this.src='images/no-photo.jpg'"><div><div class="cart-name">${p.name}</div><div class="cart-price">${money(p.price)} за шт.</div>
+      items.innerHTML = entries.map(p => {
+        const promo = promos[p.id];
+        const unitPrice = finalUnit(p);
+        let priceLine;
+        if (promo === '1+1') {
+          priceLine = `${money(p.weight ? finalPrice(p) : unitPrice)} ${p.weight ? 'за упаковку' : 'за шт.'}<span class="cart-deal">1+1</span>`;
+        } else if (promo !== undefined) {
+          const old = `${money(baseUnit(p))}${p.weight ? '/кг' : ''}`;
+          const curr = p.weight ? `${money(unitPrice)}/кг × ${fmtWeight(p.weight)} кг` : `${money(unitPrice)} за шт.`;
+          priceLine = `<span class="cart-old">${old}</span> ${curr}`;
+        } else {
+          priceLine = `${money(p.weight ? finalPrice(p) : unitPrice)} за шт.`;
+        }
+        return `
+        <div class="cart-row"><img src="${p.image}" alt="" onerror="this.onerror=null;this.src='images/no-photo.jpg'"><div><div class="cart-name">${p.name}</div><div class="cart-price">${priceLine}</div>
           <div class="qty"><button data-minus="${p.id}" aria-label="Меньше">−</button><span>${cart[p.id]}</span><button data-plus="${p.id}" aria-label="Больше">+</button></div></div>
           <button class="remove" data-remove="${p.id}" aria-label="Удалить">×</button>
-        </div>`).join('');
+        </div>`;
+      }).join('');
       items.querySelectorAll('[data-minus]').forEach(b => b.onclick = () => change(Number(b.dataset.minus), -1));
       items.querySelectorAll('[data-plus]').forEach(b => b.onclick = () => change(Number(b.dataset.plus), 1));
       items.querySelectorAll('[data-remove]').forEach(b => b.onclick = () => { delete cart[Number(b.dataset.remove)]; renderCart(); });
@@ -1463,6 +1725,7 @@ footer .logo { font-size: 18px; }
           <div class="ship-bar"><i style="width:${progress}%"></i></div>
           <div class="shipping-note">${left ? 'До бесплатной доставки осталось ' + money(left) : 'Ура! Доставка за наш счёт 🎉'}</div>
         </div>
+        ${saved > 0.05 ? `<div class="cart-save"><span>Выгода по акциям</span><span>−${money(saved)}</span></div>` : ''}
         <div class="subtotal"><span>Итого</span><span>${money(sum)}</span></div>
         <button class="checkout" id="checkout">Оформить заказ ↗</button>
         <div class="cart-contact">Заказ по телефону: <a href="${PHONE_HREF}">${PHONE_TEXT}</a></div>`;
@@ -1488,7 +1751,7 @@ footer .logo { font-size: 18px; }
     /* счётчики внутри фильтров */
     document.querySelectorAll('#filters .filter').forEach(btn => {
       const cat = btn.dataset.cat;
-      const n = cat === 'Все' ? products.length : products.filter(p => p.category === cat).length;
+      const n = cat === 'Все' ? products.length : cat === 'Акции' ? products.filter(isPromo).length : products.filter(p => p.category === cat).length;
       btn.insertAdjacentHTML('beforeend', `<i>${n}</i>`);
     });
 
@@ -1581,6 +1844,7 @@ footer .logo { font-size: 18px; }
     document.getElementById('statCount').textContent = products.length;
     document.getElementById('statBrands').textContent = new Set(products.map(p => p.brand).filter(Boolean)).size;
 
+    renderPromos();
     renderProducts();
     renderCart();
     watch(document);
